@@ -39,3 +39,53 @@ Layer 4 - TCP (FTP, HTTP) and UDP (DNS, NTP)
       - This is a problem because computers in a local network use MAC address. 
     - This means that computer 1 will make an ARP request. 
       - **Address Resolution Protocol** 
+        - It's used to find the MAC address of the device from its known IP address. This means that in order to do ARP, you need the MAC address. This is typically used when knowing the MAC address and wanting to communicate in a local network where the IP address is required. 
+    - What happens next is that Computer 1 is sending a broadcast layer 2 which hits the switch. 
+      - Because it's a broadcast, it is flooded into every port looking for the IP. 
+      - Once it hits Computer 2, it sends an ARP response back. 
+        - Once it's received by Computer 1, it is added to its *ARP Table* 
+          - **ARP Table**
+            - It's tracking which IPs are associated with which MAC addresses. 
+              - It's saying, if I need to go to IP address two, I send the Ethernet frame to MAC address two. 
+      - Computer 1 will then send a layer two Unicast which will hit the switch destined for MAC 2. 
+        - **Unicast** 
+          - A one-to-one transmission from one point in the network to another point; that is, one sender and one receiver, each identified by a network address. 
+      - The switch will see that the MAC address is for computer 2 and from here on, the two devices can communicate. 
+  - All of this, is an example of a broadcast. 
+**Layer Two Broadcast**  
+- Any Ethernet frame that is sent to the switch that is sent to a specific address called the broadcast address. That broadcast address informs the switch that it needs to be flooded out every single port. 
+- ARP Request. 
+
+**Unknown Unicast**    
+- The switch does not know which port a MAC address is on. 
+![image](https://github.com/Andyjs789/Networking/assets/123623728/64ce7199-0074-4ed9-a4eb-edad5017b4cb)  
+  - In the picture, between the switches is what is called an inter switch link. 
+    - It can also be called *Daisy Chaining* where you can connect multiple switches together to have them act like one large switch. 
+  - EX: Computer 1 wants to communicate with Computer 3 
+    - Computer 1 will send an Ethernet frame but because the switch doesn't know where computer 3 or the MAC address is, it will flood out to every port, including the other switch. 
+    - When the switch is flooding to the other switch to find MAC 3, the receiving switch sees MAC 3 and will respond to the switch which will update its MAC table. 
+
+Overview: 
+- ARP requests are L2 Broadcasts. 
+  - Anytime a broadcast is sent out on a layer two Ethernet segment, it will be received by every other machine. 
+  - ARP request is trying to find the destination MAC because an IP isn't enough to communicate in a LAN. 
+- Unknown Unicast
+  - If one of the switches doesn't know how to get traffic to a certain MAC address, it will issue an unknown unicast where it will generate a broadcast out every port on that layer to find the destination MAC and map it. 
+- Multicast
+  - Where a single source is sending some sort of traffic out to a specific group of receivers. 
+
+
+# What are routers    
+
+![image](https://github.com/Andyjs789/Networking/assets/123623728/d3806dc8-60ec-4748-9373-7f66b9ffc7ab)  
+- In the picture, it is an example of how if Computer 1 needed a MAC destination, it would send an ARP request which is going to be flooded out of every single port connect to every switch. This will result in a lot of traffic. 
+  - There's a limit to the size of these Ethernet network, what will need to happen is we would need to start breaking them up into smaller Ethernet networks. That's what a router can do. 
+
+With a Router: 
+![image](https://github.com/Andyjs789/Networking/assets/123623728/7406fea8-a2a0-41f0-aaf5-26ea88e1ea05)
+
+In this photo, we can see two different broadcast domains for both switches. 
+  - When computer 1 now looks for computer 3 and sends an ARP, it stops at the router. 
+    - This is because 
+  - By separating these two switches, the broadcast domain is cut in half and the MAC address tables on these switches as well. 
+
