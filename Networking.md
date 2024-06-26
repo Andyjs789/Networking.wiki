@@ -89,3 +89,75 @@ In this photo, we can see two different broadcast domains for both switches.
     - This is because 
   - By separating these two switches, the broadcast domain is cut in half and the MAC address tables on these switches as well. 
 
+What do routers do?
+
+Routers break up the L2 network.
+- Essentially that means that they create a layer three boundary between layer two networks. Broadcasts can't cross a router. 
+- They also break up the MAC table 
+
+Each layer two segment has its own unique IP address range, its own IP subnet. 
+
+The router is the default gateway.
+- All the computers that are in the subnets, are going to use the interface on the router as their default gateway. 
+
+Routers automatically establishes routes for directly connected networks. They know how to send traffic to the networks that is directly connected to it. 
+Hubs use broadcast
+Routers use IP address
+Switches use MAC addresses
+
+# Breaking Down IP Addresses and Subnets    
+
+Each number in an IP address are called Octets. 
+- **Octets** 
+  - They break down into Eight binary digits. 
+  - EX: 10.1.1.0/24 and 10.1.2.0/24 and 10.1.0.0/16
+    - The 24 bits are the network address. 
+      - In other words, the first 3 octets are part of the network address because 8*3=24. 
+    - This means that they've got an address range of 10.1.1.0 through 255 cause the last number wasn't specified. 
+      - 10.1.0.0/16 gives more freedom. This means that only the first two octets are network addresses and the last two can be used however the user wants. 
+        - 10.1.0.0 gives you a range from that to 10.1.255.255. 
+Within the Subnet, there are some special addresses. 
+- **Network Address** 
+  - 10.1.1.0 
+- **Default Gateway**
+  - 10.1.1.1
+    - Typically this number is the first usable address after the network address. 
+- **Broadcast Address**
+  - 10.1.1.255
+This means that there are 10.1.1.2 - 10.1.1.254 as options for addresses to be assigned.
+
+# Packet Walk - Follow a Packet Through the Network    
+
+**Payload** 
+- This is the data that needs to be sent. In order to send the data we've got to have a source IP address and a destination IP. 
+
+The next two packets are the source IP and the destination IP. 
+- From the picture, the first packet is payload, then IP 10.1.1.11 then 10.1.2.13
+
+![image](https://github.com/Andyjs789/Networking/assets/123623728/7ce6c7cd-6b25-4dee-a634-843c6d007370)  
+
+Each computer has its own TCP IP stack. This traffic needs to be sent to the default gateway. 
+- From the picture, you can see that because there is a router, there is a gateway, and we know which port it will be on (3). 
+  - We also know the MAC address of the router. 
+- From here we create an Ethernet frame. 
+  - The source MAC address being the computer your starting from which in the picture is MAC1 
+  - Then the destination MAC address which will the be Router which is MACR1. 
+These Addresses ONLY matter on the COMPUTER 1 Side. 
+
+![image](https://github.com/Andyjs789/Networking/assets/123623728/4e5030cf-1eca-4304-a8bb-d03146e3bc01)
+
+
+From here, the router will analyze the packet. It first sees that the destination MAC address goes to itself on the computer 1 side of the gateway. 
+- After analyzing the fact that the destination is itself, it will look deeper into the layer 3. 
+  - It sees that the destination IP is 10.1.2.13 which it recognizes that it is for Computer3 that it's connected too. 
+- The router will append a NEW set of layer TWO headers because at the moment the packet ends at the router instead of the destination IP address. 
+  - The router has an ARP table and the ARP table deals with associating IP addressing MAC addresses. 
+> REMEMBER: ARP DEALS ONLY WITH IP ADDRESSES AND MAC TABLES DEAL WITH MAC ADDRESSES. 
+- When creating the new segment, it identifies that the new source MAC is MACR2 which is the MAC that is attached to the router from Computer 3 and the destination address is the MAC3 which is Port 2. This is figured out because of the destination IP address. 
+It then arrives at its destination
+
+From here, the receiving computer will analyze the packet. 
+- It sees that the source came from the router and the destination is itself. 
+- When it looks further, it sees that the IP is again itself to confirm that the packet went to the right place and it sees where the source came from. 
+- Lastly, it looks into the payload which is the chunk of the data that was needed to be sent. 
+
