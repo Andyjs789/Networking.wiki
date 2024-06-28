@@ -161,3 +161,25 @@ From here, the receiving computer will analyze the packet.
 - When it looks further, it sees that the IP is again itself to confirm that the packet went to the right place and it sees where the source came from. 
 - Lastly, it looks into the payload which is the chunk of the data that was needed to be sent. 
 
+# VLANs: Virtual Local Area Network    
+
+**Physical Segmentation**
+- Where we have each group of devices on their own physical switch. 
+  - What we can do in the switch is subdivide the switch into virtual local area networks or VLANS. 
+
+![image](https://github.com/Andyjs789/Networking/assets/123623728/42f67a1c-82a4-468f-8683-bee53329964b)  
+
+In the photo, each VLAN is its own broadcast domain.
+- If the lobby computer generates a broadcast, that broadcast would normally be received by every machine, but instead it will only be received in VLAN 30 that it was subdivided into. 
+  - Essentially this creates a situation where it seems like each subnet has its own switch rather than the subdivided switch that is currently in the picture. 
+- The physical switch has a single connection to the router called a trunk port. 
+  - **Trunk Port**
+    - It's capable of carrying multiple VLANs. 
+- The ports that the computers are connected to are going to be called *access ports*
+  - An access port belongs to a single VLAN. 
+
+![image](https://github.com/Andyjs789/Networking/assets/123623728/c50243f3-32ed-443d-abbe-ece9470b16a6) 
+- This is what it ends up looking like with all the subnets connecting to one switch creating separate VLANs by subdividing them. Then they are all connected through that single switch into the router made possible by the trunk port.
+  - This leaves us with 4 separate interfaces, one for each VLAN. These are not physical network interfaces, they are VLAN interfaces in the router. 
+
+
