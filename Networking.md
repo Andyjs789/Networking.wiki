@@ -182,4 +182,5 @@ In the photo, each VLAN is its own broadcast domain.
 - This is what it ends up looking like with all the subnets connecting to one switch creating separate VLANs by subdividing them. Then they are all connected through that single switch into the router made possible by the trunk port.
   - This leaves us with 4 separate interfaces, one for each VLAN. These are not physical network interfaces, they are VLAN interfaces in the router. 
 
+VLANs give the capability of creating security boundaries within the router. 
 
