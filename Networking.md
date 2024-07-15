@@ -183,4 +183,25 @@ In the photo, each VLAN is its own broadcast domain.
   - This leaves us with 4 separate interfaces, one for each VLAN. These are not physical network interfaces, they are VLAN interfaces in the router. 
 
 VLANs give the capability of creating security boundaries within the router. 
+Within each VLAN, all the machines in a VLAN are going to be part of the same subnet. 
+- If a broadcast is generated, then that's the same as a broadcast being generated. 
+Each VLAN also has a MAC addresses that is local to that specific VLAN.
+If you want to get traffic from one VLAN to another, a router is required. 
+
+# WAN: Wide Area Network    
+
+A network that traverses a wide area, a large geographical distance. 
+
+**Edge Router** 
+- Edge routers connect to external networks (ISPs), while core routers manage internal network traffic. 
+
+**Dynamic Routing Protocol** 
+- Where the routers learn from each other. 
+  - Dynamic routing operates with multiple protocols and algorithms that enable routers to exchange network information with other routers. With that capability, routers can choose the optimal path to arrive at a destination. 
+  - The primary dynamic routing protocol is the Open Shortest Path First (OSPF).
+
+**Default Route** 
+- A configuration of the Internet Protocol (IP) that establishes a forwarding rule for packets when no specific address of a next-hop host is available from the routing table or other routing mechanisms.
+
+# IPSEC VPN: Virtual Private Networks    
 
